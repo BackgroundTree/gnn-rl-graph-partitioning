@@ -1,0 +1,12 @@
+{
+  "os": "Windows 10",
+  "python_version": "3.12.6",
+  "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "cpu_count": 12,
+  "torch_version": "2.11.0+cu128",
+  "gnn_backend": "Native PyTorch (Batched GraphSAGE / GAT)",
+  "cuda_available": true,
+  "gpu_name": "NVIDIA GeForce RTX 3060",
+  "gpu_vram_gb": 12.0,
+  "cuda_version": "12.8"
+}

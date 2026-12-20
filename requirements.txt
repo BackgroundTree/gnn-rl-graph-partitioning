@@ -1,0 +1,13 @@
+# Install CUDA-enabled PyTorch first (required so pip does not install a CPU-only wheel):
+# pip install torch --index-url https://download.pytorch.org/whl/cu128
+# Then install the remaining dependencies:
+# pip install -r requirements.txt
+
+gymnasium>=0.29.1
+networkx>=3.2
+numpy>=1.26.0
+pandas>=2.1.0
+scikit-learn>=1.4.0
+matplotlib>=3.8.0
+pyyaml>=6.0.1
+tqdm>=4.66.0

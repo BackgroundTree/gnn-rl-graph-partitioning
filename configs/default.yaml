@@ -1,0 +1,65 @@
+project:
+  name: "Multi-Objective Graph Partitioning with GNN + RL"
+  num_partitions: 4
+  capacity_tolerance: 0.15       # Max partition load = (1 + eps) * ideal_load
+  capacity_penalty_beta: 2.0     # Penalty weight on capacity violations
+
+seeds: [42, 123, 456, 789, 1024]
+
+data:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  master_seed: 2026
+  weight_range: [1.0, 5.0]
+  splits:
+    train_per_family: 40         # 40 * 3 families = 120 train graphs
+    val_per_family: 10           # 30 val graphs
+    test_per_family: 20          # 60 test graphs
+    node_range: [28, 44]
+  generalization:
+    large_per_family: 10         # 30 unseen larger graphs
+    large_node_range: [72, 100]
+    noise_rewire_ratio: 0.15
+    noise_weight_std: 0.5
+  snap_facebook:
+    url: "https://snap.stanford.edu/data/facebook_combined.txt.gz"
+    num_subgraphs: 10
+    subgraph_node_range: [50, 80]
+
+reward:
+  lambda_balance: 0.5            # 0 = pure cut minimization, 1 = pure balance
+  lambda_sweep: [0.1, 0.3, 0.5, 0.7, 0.9]
+  step_shaping_weight: 0.25      # Dense intermediate shaping weight
+
+gnn:
+  conv_type: "sage"              # "sage" (default) or "gat" (ablation)
+  hidden_dim: 64
+  num_layers: 2
+  gat_heads: 4
+  dropout: 0.0
+
+rl:
+  num_updates: 80
+  episodes_per_update: 16
+  ppo_epochs: 4
+  minibatch_size: 128
+  lr: 0.0005
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_eps: 0.2
+  ent_coef: 0.02
+  vf_coef: 0.5
+  max_grad_norm: 0.5
+  eval_interval: 10
+
+gnn_unsup:
+  epochs: 80
+  lr: 0.002
+  hidden_dim: 64
+  num_layers: 2
+  temperature: 1.0
+
+output:
+  checkpoints_dir: "results/checkpoints"
+  metrics_dir: "results/metrics"
+  figures_dir: "results/figures"

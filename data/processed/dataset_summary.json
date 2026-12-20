@@ -1,0 +1,85 @@
+{
+  "train": {
+    "count": 120,
+    "families": {
+      "sbm": 40,
+      "ba": 40,
+      "er": 40
+    },
+    "nodes_min": 28,
+    "nodes_mean": 36.12,
+    "nodes_max": 44,
+    "edges_min": 52,
+    "edges_mean": 96.08,
+    "edges_max": 143
+  },
+  "val": {
+    "count": 30,
+    "families": {
+      "sbm": 10,
+      "ba": 10,
+      "er": 10
+    },
+    "nodes_min": 28,
+    "nodes_mean": 35.57,
+    "nodes_max": 44,
+    "edges_min": 54,
+    "edges_mean": 92.77,
+    "edges_max": 141
+  },
+  "test": {
+    "count": 60,
+    "families": {
+      "sbm": 20,
+      "ba": 20,
+      "er": 20
+    },
+    "nodes_min": 28,
+    "nodes_mean": 35.68,
+    "nodes_max": 44,
+    "edges_min": 52,
+    "edges_mean": 95.03,
+    "edges_max": 140
+  },
+  "gen_large": {
+    "count": 30,
+    "families": {
+      "sbm": 10,
+      "ba": 10,
+      "er": 10
+    },
+    "nodes_min": 72,
+    "nodes_mean": 83.67,
+    "nodes_max": 100,
+    "edges_min": 154,
+    "edges_mean": 320.97,
+    "edges_max": 590
+  },
+  "gen_noisy": {
+    "count": 60,
+    "families": {
+      "sbm": 20,
+      "ba": 20,
+      "er": 20
+    },
+    "nodes_min": 28,
+    "nodes_mean": 35.68,
+    "nodes_max": 44,
+    "edges_min": 52,
+    "edges_mean": 95.03,
+    "edges_max": 140
+  },
+  "real_test": {
+    "count": 12,
+    "families": {
+      "real_builtin": 2,
+      "real_snap_fb": 10
+    },
+    "nodes_min": 34,
+    "nodes_mean": 68.17,
+    "nodes_max": 78,
+    "edges_min": 78,
+    "edges_mean": 594.83,
+    "edges_max": 1725
+  }
+}
